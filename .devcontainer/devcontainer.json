@@ -1,0 +1,23 @@
+{
+    "name": "dl-projects",
+    "build": { "dockerfile": "Dockerfile" },
+
+    // pass the GPU through to the container
+    "runArgs": ["--gpus", "all"],
+
+    "workspaceFolder": "/tf/dl-projects",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/tf/dl-projects,type=bind",
+
+    // 8888: Jupyter in a browser, 6006: TensorBoard
+    "forwardPorts": [8888, 6006],
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-toolsai.jupyter"
+            ]
+        }
+    }
+}
